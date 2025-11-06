@@ -1,0 +1,76 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+
+    <link href="http://cdn-na.infragistics.com/igniteui/2024.2/latest/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="http://cdn-na.infragistics.com/igniteui/2024.2/latest/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="http://ajax.aspnetcdn.com/ajax/modernizr/modernizr-2.8.3.js"></script>
+    <script src="http://code.jquery.com/jquery-1.11.3.min.js"></script>
+    <script src="http://code.jquery.com/ui/1.11.1/jquery-ui.min.js"></script>
+
+	<script src="http://cdn-na.infragistics.com/igniteui/2024.2/latest/js/i18n/infragistics-ja.js"></script>
+    <script src="http://cdn-na.infragistics.com/igniteui/2024.2/latest/js/infragistics.core.js"></script>
+    <script src="http://cdn-na.infragistics.com/igniteui/2024.2/latest/js/infragistics.lob.js"></script>
+
+<script>
+	
+$(function() {
+
+    var data = [
+		{"id":"1", "person":{ "firstName":"千春","lastName":"林"}, "region": "佐賀県"},
+		{"id":"2", "person":{ "firstName":"なみ","lastName":"河本"}, "region": "沖縄県"},
+		{"id":"3", "person":{ "firstName":"良美","lastName":"山久"}, "region": "富山県"},
+		{"id":"4", "person":{ "firstName":"義隆","lastName":"和辺"}, "region": "三重県"},
+		{"id":"5", "person":{ "firstName":"秀人","lastName":"春川"}, "region": "京都府"},
+		{"id":"6", "person":{ "firstName":"勝也","lastName":"小田"}, "region": "徳島県"},
+		{"id":"7", "person":{ "firstName":"裕香","lastName":"池林"}, "region": "東京都"},
+		{"id":"8", "person":{ "firstName":"剛司","lastName":"池山"}, "region": "群馬県"},
+		{"id":"9", "person":{ "firstName":"勇","lastName":"木山"}, "region": "長野県"},
+		{"id":"10", "person":{ "firstName":"哲也","lastName":"鈴藤"}, "region": "千葉県"},
+		{"id":"11", "person":{ "firstName":"久明","lastName":"佐本"}, "region": "秋田県"},
+		{"id":"12", "person":{ "firstName":"由利","lastName":"坂田"}, "region": "北海道"},
+		{"id":"13", "person":{ "firstName":"真一","lastName":"園村"}, "region": "北海道"},
+		{"id":"14", "person":{ "firstName":"千賀","lastName":"田本"}, "region": "宮城県"},
+		{"id":"15", "person":{ "firstName":"伸俊","lastName":"山水"}, "region": "東京都"},
+		{"id":"16", "person":{ "firstName":"春子","lastName":"清岡"}, "region": "東京都"},
+	];
+			
+	$("#grid1").igGrid(
+		{
+			autoGenerateColumns:false,
+			language: "ja",
+			autoCommit:true,
+			primaryKey:"id",
+			height:"300px",
+			columns:[
+				{ key:"id", headerText:"ID", dataType:"string", width:"130px"},
+				{ key:"person", headerText:"氏名", dataType:"object", width:"200px",
+					mapper: function(record){
+						return record.person.lastName + " " + record.person.firstName;
+					}   
+				},
+				{ key:"region", headerText:"地域", dataType:"string", width:"200px"}
+			],
+			dataSource: data,
+			features:[
+				{
+					name:"Filtering",
+					mode:"simple"
+				}, 
+				{
+					name : "Sorting"
+				}
+			]
+		}
+    );
+});
+
+</script>
+</head>
+<body>
+
+<table id="grid1"></table>
+
+</body>
+</html>
